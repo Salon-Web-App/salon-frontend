@@ -14,6 +14,5 @@ coverage
 *.md
 Dockerfile*
 docker-compose*.yml
-push.sh
 .vscode
 .husky

@@ -1,5 +1,9 @@
 # salon-frontend
 
+[![CI](https://github.com/Salon-Web-App/salon-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/Salon-Web-App/salon-frontend/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Salon-Web-App/salon-frontend/actions/workflows/codeql.yml/badge.svg)](https://github.com/Salon-Web-App/salon-frontend/actions/workflows/codeql.yml)
+[![Image](https://github.com/Salon-Web-App/salon-frontend/actions/workflows/image.yml/badge.svg)](https://github.com/Salon-Web-App/salon-frontend/actions/workflows/image.yml)
+
 Customer site for a makeup studio booking platform: browse services, packages,
 staff and before/after photos, book with OTP verification, check or change a
 booking by application ID, and leave a review.
@@ -48,6 +52,27 @@ The image uses Next.js standalone output and runs as a non-root user on port 300
 npm run lint
 npm run format:check
 npm run build
+```
+
+## CI
+
+```mermaid
+flowchart LR
+  pr[PR or push to main] --> checks[lint, build, gitleaks, codeql, npm-audit, hadolint]
+  pr --> build[docker build] --> trivy[trivy scan]
+  trivy -->|main only| push[push to ghcr :sha]
+  push --> sign[cosign sign + sbom] --> verify[cosign verify]
+```
+
+Same pipeline as salon-backend. On main the image is pushed to
+`ghcr.io/salon-web-app/salon-frontend:<short sha>`, signed with cosign
+(keyless, GitHub OIDC) and gets a signed SPDX SBOM. Known findings are
+allowlisted in `audit-ci.jsonc` and `.trivyignore`, each with its issue.
+
+```bash
+cosign verify ghcr.io/salon-web-app/salon-frontend:<sha> \
+  --certificate-identity https://github.com/Salon-Web-App/salon-frontend/.github/workflows/image.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
 ## License
