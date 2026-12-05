@@ -39,7 +39,7 @@ COPY --from=build /app/public ./public
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 
-RUN addgroup -S app && adduser -S -G app app
-USER app
+RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
+USER 10001:10001
 EXPOSE 3001
 CMD ["node", "server.js"]
