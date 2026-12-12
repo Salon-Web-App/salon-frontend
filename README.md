@@ -14,7 +14,7 @@ Related repos: [salon-backend](https://github.com/Salon-Web-App/salon-backend)
 
 ## Stack
 
-Next.js 14 (App Router), React 18, Tailwind CSS, lucide-react. Node.js 22.
+Next.js 15 (App Router), React 19, Tailwind CSS, lucide-react. Node.js 22.
 
 ## How it talks to the backend
 

@@ -2,17 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { getServiceDetail } from "../../../lib/api";
 
-export default function ServiceDetailPage({ params }) {
+export default function ServiceDetailPage() {
+  const { id } = useParams();
   const [service, setService] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    getServiceDetail(params.id)
+    getServiceDetail(id)
       .then(setService)
       .catch((err) => setError(err.message));
-  }, [params.id]);
+  }, [id]);
 
   if (error)
     return (

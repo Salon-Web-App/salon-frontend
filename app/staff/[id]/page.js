@@ -2,17 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { getStaffDetail } from "../../../lib/api";
 
-export default function StaffDetailPage({ params }) {
+export default function StaffDetailPage() {
+  const { id } = useParams();
   const [staff, setStaff] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    getStaffDetail(params.id)
+    getStaffDetail(id)
       .then(setStaff)
       .catch((err) => setError(err.message));
-  }, [params.id]);
+  }, [id]);
 
   if (error)
     return (
